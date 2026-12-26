@@ -103,11 +103,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MohammadMehdiSadeghi/regkit.git"
+    "url": "git+https://github.com/MohammadMehdiSadeghi/regexkit-js.git"
   },
-  "homepage": "https://github.com/MohammadMehdiSadeghi/regkit#readme",
+  "homepage": "https://github.com/MohammadMehdiSadeghi/regexkit-js#readme",
   "bugs": {
-    "url": "https://github.com/MohammadMehdiSadeghi/regkit/issues"
+    "url": "https://github.com/MohammadMehdiSadeghi/regexkit-js/issues"
   },
   "author": "MohammadMehdiSadeghi",
   "license": "MIT",
