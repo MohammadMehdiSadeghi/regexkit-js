@@ -1,0 +1,122 @@
+{
+  "name": "regkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency, ReDoS-safe, internationally ready regex and validation library for TypeScript and JavaScript with all-countries phone support, algorithmic checksums, builders, and Mongoose adapters.",
+  "keywords": [
+    "regex",
+    "regexp",
+    "validation",
+    "validator",
+    "phone",
+    "e164",
+    "international",
+    "email",
+    "iban",
+    "luhn",
+    "credit-card",
+    "password",
+    "mongoose",
+    "redos-safe",
+    "zero-dependency",
+    "tree-shakable",
+    "typescript",
+    "iran"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./patterns": {
+      "import": {
+        "types": "./dist/patterns/index.d.ts",
+        "default": "./dist/patterns/index.mjs"
+      },
+      "require": {
+        "types": "./dist/patterns/index.d.cts",
+        "default": "./dist/patterns/index.cjs"
+      }
+    },
+    "./phone": {
+      "import": {
+        "types": "./dist/patterns/phone.d.ts",
+        "default": "./dist/patterns/phone.mjs"
+      },
+      "require": {
+        "types": "./dist/patterns/phone.d.cts",
+        "default": "./dist/patterns/phone.cjs"
+      }
+    },
+    "./iran": {
+      "import": {
+        "types": "./dist/patterns/iran.d.ts",
+        "default": "./dist/patterns/iran.mjs"
+      },
+      "require": {
+        "types": "./dist/patterns/iran.d.cts",
+        "default": "./dist/patterns/iran.cjs"
+      }
+    },
+    "./mongoose": {
+      "import": {
+        "types": "./dist/adapters/mongoose.d.ts",
+        "default": "./dist/adapters/mongoose.mjs"
+      },
+      "require": {
+        "types": "./dist/adapters/mongoose.d.cts",
+        "default": "./dist/adapters/mongoose.cjs"
+      }
+    },
+    "./builders": {
+      "import": {
+        "types": "./dist/builders/index.d.ts",
+        "default": "./dist/builders/index.mjs"
+      },
+      "require": {
+        "types": "./dist/builders/index.d.cts",
+        "default": "./dist/builders/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohammadMehdiSadeghi/regkit.git"
+  },
+  "homepage": "https://github.com/MohammadMehdiSadeghi/regkit#readme",
+  "bugs": {
+    "url": "https://github.com/MohammadMehdiSadeghi/regkit/issues"
+  },
+  "author": "MohammadMehdiSadeghi",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
