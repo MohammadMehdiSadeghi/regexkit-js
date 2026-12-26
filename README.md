@@ -2,12 +2,12 @@
 
 <div align="center">
 
-# regkit
+# regexkit-js
 
 **Zero-dependency, ReDoS-safe, internationally ready regex and validation library for TypeScript and JavaScript.**
 
-[![npm version](https://img.shields.io/npm/v/regkit.svg)](https://www.npmjs.com/package/regkit)
-[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/regkit)
+[![npm version](https://img.shields.io/npm/v/regexkit-js.svg)](https://www.npmjs.com/package/regexkit-js)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/regexkit-js)
 [![ReDoS safe](https://img.shields.io/badge/ReDoS-safe-blue.svg)](#en-security)
 [![236 countries](https://img.shields.io/badge/countries-236-4F46E5.svg)](#en-phone-arch)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](https://www.typescriptlang.org/)
@@ -26,7 +26,7 @@
 
 # English Documentation
 
-`regkit` gives you one clean, zero-dependency toolbox for everyday validation — usable either as raw anchored `RegExp` patterns anywhere or through smart helpers with automatic digit/separator normalization, real checksum algorithms, dynamic regex builders, and Mongoose schema adapters.
+`regexkit-js` gives you one clean, zero-dependency toolbox for everyday validation — usable either as raw anchored `RegExp` patterns anywhere or through smart helpers with automatic digit/separator normalization, real checksum algorithms, dynamic regex builders, and Mongoose schema adapters.
 
 <a id="en-quick-start"></a>
 
@@ -36,7 +36,7 @@ Everything you need to start validating in under a minute.
 
 ### Highlights
 
-- **Dual Usage Modes** — Raw `RegExp` patterns (`.test()`, Express, React, Mongoose) or smart helpers (`isValid`, `builders`, `regkit/mongoose`).
+- **Dual Usage Modes** — Raw `RegExp` patterns (`.test()`, Express, React, Mongoose) or smart helpers (`isValid`, `builders`, `regexkit-js/mongoose`).
 - **236 Countries & Territories** — Strict ITU-T E.164, flexible international matching, and per-country phone regexes with full VS Code autocomplete and country-name tooltips.
 - **Real Checksum Validation** — Luhn (`creditCard`, `iranBankCard`), streaming ISO 7064 Mod 97-10 (`iban`, `iranSheba`), and Iranian national ID mod-11 (`iranNationalCode`).
 - **Digit & Separator Normalization** — Auto-converts Persian (`۰-۹`) and Arabic-Indic (`٠-٩`) digits and strips spaces, `-`, `.`, `(`, `)`.
@@ -49,15 +49,15 @@ Everything you need to start validating in under a minute.
 Requires `Node.js >= 18.0.0` (also works in browsers, Deno, Bun, and edge runtimes — zero Node-only APIs).
 
 ```bash
-npm install regkit
+npm install regexkit-js
 ```
 
 ```bash
-pnpm add regkit
+pnpm add regexkit-js
 ```
 
 ```bash
-yarn add regkit
+yarn add regexkit-js
 ```
 
 ### Mode 1: Raw Regex (Universal Usage)
@@ -65,7 +65,7 @@ yarn add regkit
 Import any pattern as a standard JavaScript `RegExp` and use it anywhere:
 
 ```ts
-import { emailRegex, e164PhoneRegex, patterns, phoneByCountry } from "regkit";
+import { emailRegex, e164PhoneRegex, patterns, phoneByCountry } from "regexkit-js";
 import mongoose from "mongoose";
 
 // Plain JavaScript / TypeScript
@@ -94,8 +94,8 @@ function validateSignup(body: { email: string; phone: string }) {
 Use normalized boolean validators, algorithmic checksums, dynamic regex builders, and concise Mongoose schema helpers:
 
 ```ts
-import { isValid, getPhoneRegex, createPasswordRegex, toEnglishDigits } from "regkit";
-import { match, validate } from "regkit/mongoose";
+import { isValid, getPhoneRegex, createPasswordRegex, toEnglishDigits } from "regexkit-js";
+import { match, validate } from "regexkit-js/mongoose";
 import mongoose from "mongoose";
 
 // Global & country-specific phone validation (auto-normalizes digits & separators)
@@ -207,7 +207,7 @@ Every regex below is exported both individually (e.g., `emailRegex`) and grouped
 | `persianTextRegex` | `patterns.persianText` | Persian letters, spaces, and ZWNJ (`\u200C`); rejects digits & Latin (at least 1 letter required) | `"سلام دنیا"` | `"سلام ۱۲۳"`, `"   "` |
 | `persianAndNumbersRegex` | `patterns.persianAndNumbers` | Persian letters, spaces, ZWNJ, and Persian/English digits (at least 1 letter or digit required) | `"تهران ۱۴۰۵"` | `"Hello 1"`, `"   "` |
 
-### 5. Regional Patterns (`regkit/iran`)
+### 5. Regional Patterns (`regexkit-js/iran`)
 
 | Export | `patterns.*` | Validation Rules | Valid Example | Invalid Example |
 | :--- | :--- | :--- | :--- | :--- |
@@ -221,7 +221,7 @@ Every regex below is exported both individually (e.g., `emailRegex`) and grouped
 
 <a id="en-phone-arch"></a>
 
-### 6. Global Phone Registry (`regkit/phone` — 236 Countries & Territories)
+### 6. Global Phone Registry (`regexkit-js/phone` — 236 Countries & Territories)
 
 | Export | Type / Signature | Description |
 | :--- | :--- | :--- |
@@ -257,7 +257,7 @@ Every regex below is exported both individually (e.g., `emailRegex`) and grouped
 | `isValid.iranMobile` / `iranLandline` / `iranPostalCode` | Yes | Yes | — | Corresponding Iran regional regex |
 | Remaining 28 methods (`email`, `url`, `uuid`, `semver`, etc.) | Raw | Raw | — | Exact anchored pattern match (leading/trailing spaces rejected) |
 
-### 8. Dynamic Regex Builders (`regkit/builders`)
+### 8. Dynamic Regex Builders (`regexkit-js/builders`)
 
 All builders return anchored, linear-time `RegExp` objects and throw descriptive English `RangeError`s on invalid bounds.
 
@@ -274,7 +274,7 @@ All builders return anchored, linear-time `RegExp` objects and throw descriptive
 | Negative/non-integer `max` (`password`/`length`) or `< 1` (`username`) | `"Maximum length must be a non-negative/positive integer"` |
 | `max < min` | `"Maximum length must be greater than or equal to minimum length"` |
 
-### 9. Mongoose Adapters (`regkit/mongoose`)
+### 9. Mongoose Adapters (`regexkit-js/mongoose`)
 
 All `match.*` helpers (**37**) return `[RegExp, string]` and all `validate.*` helpers (**11**) return `{ validator: (value: string) => boolean; message: string }`. Pass an optional `message` string to override any default. Invalid country codes passed to `match.phone(code)` or `validate.phone(code)` throw immediately at schema definition time.
 
@@ -318,12 +318,12 @@ All `match.*` helpers (**37**) return `[RegExp, string]` and all `validate.*` he
 Built with `tsup` emitting dual **ESM (`.mjs`)** and **CommonJS (`.cjs`)** bundles plus TypeScript declarations (`.d.ts` / `.d.cts`), with `"sideEffects": false` (`65.8 kB` compressed tarball / `304.5 kB` unpacked).
 
 ```ts
-import { emailRegex, isValid, createPasswordRegex } from "regkit";
-import { patterns, emailRegex, ipv4Regex } from "regkit/patterns";
-import { e164PhoneRegex, phoneByCountry, getPhoneRegex } from "regkit/phone";
-import { iranMobileRegex, iranPostalCodeRegex, jalaliDateRegex } from "regkit/iran";
-import { match, validate } from "regkit/mongoose";
-import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "regkit/builders";
+import { emailRegex, isValid, createPasswordRegex } from "regexkit-js";
+import { patterns, emailRegex, ipv4Regex } from "regexkit-js/patterns";
+import { e164PhoneRegex, phoneByCountry, getPhoneRegex } from "regexkit-js/phone";
+import { iranMobileRegex, iranPostalCodeRegex, jalaliDateRegex } from "regexkit-js/iran";
+import { match, validate } from "regexkit-js/mongoose";
+import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "regexkit-js/builders";
 ```
 
 **VS Code IntelliSense out of the box:**
@@ -352,8 +352,8 @@ import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "reg
 **Honest scope notes:**
 - *Calendar dates*: `isoDateRegex` validates `YYYY-MM-DD` format (`01–12` months, `01–31` days), so `"2026-02-31"` passes format check; `jalaliDateRegex` validates 31/30-day months (`01–06`/`07–12`) without leap-year Esfand 29/30 calculation.
 - *Optional prefix on `internationalPhoneRegex`*: Both `internationalPhoneRegex` and `isValid.phone(value)` (without `countryCode`) allow optional `+` or `00` (so bare 7–15 digit strings starting with `1–9` match). Use `e164PhoneRegex` when a leading `+` is mandatory.
-- *Format vs. existence*: `regkit` validates syntax and checksums, not whether a phone number or email address is actively registered.
-- *Zero runtime advisories*: `regkit` has **0 runtime dependencies**. Any `npm audit` notices come solely from `devDependencies` (`vitest` / `esbuild` toolchain) and are never shipped in `dist/` or installed by consumers.
+- *Format vs. existence*: `regexkit-js` validates syntax and checksums, not whether a phone number or email address is actively registered.
+- *Zero runtime advisories*: `regexkit-js` has **0 runtime dependencies**. Any `npm audit` notices come solely from `devDependencies` (`vitest` / `esbuild` toolchain) and are never shipped in `dist/` or installed by consumers.
 
 ### Contributing & License
 
@@ -373,7 +373,7 @@ Contributions, bug reports, and country numbering-plan updates are welcome! Run 
 
 [↑ بازگشت به بالا](#readme-top) · [English Documentation](#english-docs)
 
-`regkit` یک کتابخانه **سبک، بدون هیچ وابستگی (Zero-Dependency)، ضد ReDoS و آماده برای پروژه‌های بین‌المللی** در TypeScript و JavaScript است که هم به صورت **رجکس خام استاندارد** و هم با **هلپرهای هوشمند، چک‌سام واقعی، سازنده داینامیک رجکس و آداپتور Mongoose** کار می‌کند.
+`regexkit-js` یک کتابخانه **سبک، بدون هیچ وابستگی (Zero-Dependency)، ضد ReDoS و آماده برای پروژه‌های بین‌المللی** در TypeScript و JavaScript است که هم به صورت **رجکس خام استاندارد** و هم با **هلپرهای هوشمند، چک‌سام واقعی، سازنده داینامیک رجکس و آداپتور Mongoose** کار می‌کند.
 
 <a id="fa-quick-start"></a>
 
@@ -383,7 +383,7 @@ Contributions, bug reports, and country numbering-plan updates are welcome! Run 
 
 ### ویژگی‌های کلیدی
 
-- **دو روش استفاده:** هم رجکس خام `RegExp` (در JS، Express، React، Mongoose) و هم هلپرهای هوشمند (`isValid`، `builders` و `regkit/mongoose`).
+- **دو روش استفاده:** هم رجکس خام `RegExp` (در JS، Express، React، Mongoose) و هم هلپرهای هوشمند (`isValid`، `builders` و `regexkit-js/mongoose`).
 - **پشتیبانی از ۲۳۶ کشور و قلمرو:** استاندارد دقیق ITU-T E.164، فرمت بین‌المللی منعطف، و رجکس اختصاصی هر کشور با autocomplete کامل و نمایش نام کشور و پیش‌شماره در هاور VS Code.
 - **اعتبارسنجی الگوریتمی واقعی:** Luhn (`creditCard` و `iranBankCard`)، ISO 7064 Mod 97-10 (`iban` و `iranSheba`) و چک‌سام کد ملی ایران (`iranNationalCode`).
 - **نرمال‌سازی خودکار ورودی فارسی و عربی:** تبدیل ارقام فارسی (`۰-۹`) و عربی (`٠-٩`) به انگلیسی و حذف فاصله، خط تیره، نقطه و پرانتز.
@@ -396,17 +396,17 @@ Contributions, bug reports, and country numbering-plan updates are welcome! Run 
 نیازمند `Node.js >= 18.0.0` (در مرورگر، Deno، Bun و edge runtimeها هم کاملاً بدون مشکل کار می‌کند).
 
 ```bash
-npm install regkit
+npm install regexkit-js
 # یا
-pnpm add regkit
+pnpm add regexkit-js
 # یا
-yarn add regkit
+yarn add regexkit-js
 ```
 
 ### روش اول: استفاده خام از رجکس (مناسب هر فریم‌ورک)
 
 ```ts
-import { emailRegex, e164PhoneRegex, patterns, phoneByCountry } from "regkit";
+import { emailRegex, e164PhoneRegex, patterns, phoneByCountry } from "regexkit-js";
 import mongoose from "mongoose";
 
 // JavaScript / TypeScript ساده
@@ -433,8 +433,8 @@ function validateSignup(body: { email: string; phone: string }) {
 ### روش دوم: هلپرهای هوشمند، سازنده‌ها و آداپتور Mongoose
 
 ```ts
-import { isValid, getPhoneRegex, createPasswordRegex, toEnglishDigits } from "regkit";
-import { match, validate } from "regkit/mongoose";
+import { isValid, getPhoneRegex, createPasswordRegex, toEnglishDigits } from "regexkit-js";
+import { match, validate } from "regexkit-js/mongoose";
 import mongoose from "mongoose";
 
 // اعتبارسنجی تلفن با تبدیل خودکار ارقام فارسی/عربی و حذف جداکننده
@@ -505,7 +505,7 @@ const userSchema = new mongoose.Schema({
 | **وب، شبکه و فنی** | `urlRegex`, `domainRegex`, `ipv4Regex`, `ipv6Regex`, `macAddressRegex`, `hexColorRegex`, `mongoObjectIdRegex`, `semverRegex` |
 | **اعداد، تاریخ و مالی** | `integerRegex`, `positiveIntegerRegex`, `decimalRegex`, `isoDateRegex`, `time24hRegex`, `creditCardRegex`, `ibanRegex` |
 | **متن و کاراکترها** | `englishOnlyRegex`, `alphaNumericRegex`, `noWhitespaceRegex`, `persianTextRegex`, `persianAndNumbersRegex` |
-| **الگوهای ایران (`regkit/iran`)** | `iranMobileRegex`, `iranLandlineRegex`, `iranNationalCodeRegex`, `iranPostalCodeRegex`, `iranShebaRegex`, `iranBankCardRegex`, `jalaliDateRegex` |
+| **الگوهای ایران (`regexkit-js/iran`)** | `iranMobileRegex`, `iranLandlineRegex`, `iranNationalCodeRegex`, `iranPostalCodeRegex`, `iranShebaRegex`, `iranBankCardRegex`, `jalaliDateRegex` |
 
 **نکات دقیق الگوها:**
 - `englishOnlyRegex`، `persianTextRegex` و `persianAndNumbersRegex` رشته‌های فقط فاصله (`"   "`) یا فقط نیم‌فاصله (`"\u200C"`) را رد می‌کنند.
@@ -522,14 +522,14 @@ const userSchema = new mongoose.Schema({
 - **`passesIranNationalCode`** (در `isValid.iranNationalCode`): چک‌سام ۱۰ رقمی mod-11 همراه با رد ارقام تکراری مثل `1111111111`.
 - همه متدهای `isValid` در برابر ورودی‌های غیررشته‌ای در JS (مثل `null`، `undefined` یا عدد) کرش نمی‌کنند و `false` برمی‌گردانند.
 
-### ۳. سازنده‌های داینامیک (`regkit/builders`)
+### ۳. سازنده‌های داینامیک (`regexkit-js/builders`)
 
 - `createPasswordRegex({ min = 8, max?, uppercase = true, lowercase = true, number = true, symbol = true })`
 - `createUsernameRegex({ min = 3, max = 20, allowDots = true, allowUnderscore = true, allowHyphen = false })` (شروع و پایان همیشه حرف/عدد انگلیسی و بدون `..`)
 - `createLengthRegex(min, max?)` (پشتیبانی از متن چندخطی با `[\s\S]`)
 - در صورت بازه نامعتبر (مثلاً `min < 0` یا `max < min`)، خطای `RangeError` با پیام انگلیسی واضح پرتاب می‌شود.
 
-### ۴. آداپتورهای Mongoose (`regkit/mongoose`)
+### ۴. آداپتورهای Mongoose (`regexkit-js/mongoose`)
 
 - **`match.*` (۳۷ متد):** خروجی `[RegExp, message]` با پیام انگلیسی پیش‌فرض (مطابق جدول بخش انگلیسی بالا) و قابلیت جایگزینی با `message` دلخواه.
 - **`validate.*` (۱۱ متد):** خروجی `{ validator, message }` شامل `phone`، `creditCard`، `iban`، `iranNationalCode`، `iranBankCard`، `iranMobile`، `iranPostalCode`، `iranSheba`، `email`، `url` و `uuid`.
@@ -538,12 +538,12 @@ const userSchema = new mongoose.Schema({
 ### ۵. ایمپورت جزئی (Subpath Imports) و VS Code IntelliSense
 
 ```ts
-import { emailRegex, isValid, createPasswordRegex } from "regkit";
-import { patterns, ipv4Regex } from "regkit/patterns";
-import { e164PhoneRegex, phoneByCountry, getPhoneRegex } from "regkit/phone";
-import { iranMobileRegex, iranPostalCodeRegex, jalaliDateRegex } from "regkit/iran";
-import { match, validate } from "regkit/mongoose";
-import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "regkit/builders";
+import { emailRegex, isValid, createPasswordRegex } from "regexkit-js";
+import { patterns, ipv4Regex } from "regexkit-js/patterns";
+import { e164PhoneRegex, phoneByCountry, getPhoneRegex } from "regexkit-js/phone";
+import { iranMobileRegex, iranPostalCodeRegex, jalaliDateRegex } from "regexkit-js/iran";
+import { match, validate } from "regexkit-js/mongoose";
+import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "regexkit-js/builders";
 ```
 
 - خروجی دوگانه ESM (`.mjs`) و CJS (`.cjs`) با `"sideEffects": false` و حجم بسته `65.8 kB`.
@@ -555,7 +555,7 @@ import { createPasswordRegex, createUsernameRegex, createLengthRegex } from "reg
 
 - هیچ quantifier تودرتو (مثل `(a+)+`) در پروژه وجود ندارد و تمام ۲۳۶ الگوی کشور، ۳۶ الگوی اصلی و سازنده‌ها در `tests/redos.test.ts` روی ورودی‌های ۵۰٬۰۰۰ کاراکتری بین `0.01 ms` تا `1.10 ms` اجرا می‌شوند (سقف تست: `50 ms`).
 - **محدودیت‌های شفاف:** `isoDateRegex` فقط قالب `YYYY-MM-DD` را چک می‌کند (نه تقویم واقعی مثل `2026-02-31`)؛ `jalaliDateRegex` سال کبیسه اسفند ۲۹/۳۰ را محاسبه نمی‌کند؛ `internationalPhoneRegex` پیشوند `+`/`00` را اختیاری می‌گیرد (برای اجباری بودن `+` از `e164PhoneRegex` استفاده کن).
-- **وضعیت `npm audit`:** خود `regkit` **۰ dependency و ۰ آسیب‌پذیری زمان اجرا** دارد. هشدارهای `npm audit` فقط مربوط به `devDependencies` (ابزار تست و بیلد) هستند و داخل خروجی منتشرشده قرار نمی‌گیرند.
+- **وضعیت `npm audit`:** خود `regexkit-js` **۰ dependency و ۰ آسیب‌پذیری زمان اجرا** دارد. هشدارهای `npm audit` فقط مربوط به `devDependencies` (ابزار تست و بیلد) هستند و داخل خروجی منتشرشده قرار نمی‌گیرند.
 
 ### مشارکت و لایسنس
 

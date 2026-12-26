@@ -1,5 +1,5 @@
 {
-  "name": "regkit",
+  "name": "regexkit-js",
   "version": "1.0.0",
   "description": "Zero-dependency, ReDoS-safe, internationally ready regex and validation library for TypeScript and JavaScript with all-countries phone support, algorithmic checksums, builders, and Mongoose adapters.",
   "keywords": [
