@@ -48,7 +48,7 @@ export {
   jalaliDateRegex,
 } from "./patterns";
 
-export type { CountryCode, CountryPhoneData } from "./patterns";
+export type { CountryCode, CountryPhoneData, PhoneByCountryMap } from "./patterns";
 
 // Smart validators (regex + normalization + algorithmic checksums)
 export { isValid } from "./validators";

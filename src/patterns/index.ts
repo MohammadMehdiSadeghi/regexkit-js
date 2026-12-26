@@ -14,7 +14,7 @@ import {
   phoneByCountry,
   getPhoneRegex,
 } from "./phone";
-import type { CountryCode, CountryPhoneData } from "./phone";
+import type { CountryCode, CountryPhoneData, PhoneByCountryMap } from "./phone";
 import {
   domainRegex,
   hexColorRegex,
@@ -99,7 +99,7 @@ export {
   jalaliDateRegex,
 };
 
-export type { CountryCode, CountryPhoneData };
+export type { CountryCode, CountryPhoneData, PhoneByCountryMap };
 
 /**
  * Grouped collection of all core strictly anchored, ReDoS-safe regular expressions.
